@@ -2,7 +2,7 @@
 
 Bu kılavuz dergiyi siteye koyacak kişiler içindir. Kod bilmeniz gerekmez. Her şey sitenin yönetim sayfasından yapılır.
 
-**Yönetim sayfası:** site adresinizin sonuna `yonetim/` ekleyin. Örneğin `https://HESAP.github.io/pharmaceus/yonetim/`. Bu kılavuz o sayfanın üst köşesindeki **Kılavuz** bağlantısında da durur.
+**Yönetim sayfası:** `https://onurkilicce-ops.github.io/pharmaceus_acupsa/yonetim/`. Site adresi değişirse yeni adresin sonuna `yonetim/` ekleyin. Bu kılavuz o sayfanın üst köşesindeki **Kılavuz** bağlantısında da durur.
 
 En rahatı bilgisayarda, güncel bir Chrome ya da Edge ile çalışmaktır. Telefonla da küçük düzeltmeler yapılabilir.
 
@@ -12,7 +12,9 @@ En rahatı bilgisayarda, güncel bir Chrome ya da Edge ile çalışmaktır. Tele
 2. Size verilen **dergi anahtarını** yapıştırın. `github_pat_` ile başlayan uzun bir yazıdır.
 3. **Giriş yap** düğmesine basın.
 
-Anahtarı şifre gibi saklayın: gruba yazmayın, ekran görüntüsünü paylaşmayın. Ortak bir bilgisayardaysanız "Bu cihazda hatırla" kutusunu işaretlemeyin ve işiniz bitince **Çıkış yap** deyin.
+Anahtarı şifre gibi saklayın: gruba yazmayın, ekran görüntüsünü paylaşmayın. Anahtar yalnız açık olan sekmede tutulur, sekmeyi kapatınca yeniden istenir. Bu yüzden onu güvenli bir yerde, en iyisi bir parola yöneticisinde bulundurun. Ortak bir bilgisayardaysanız işiniz bitince **Çıkış yap** deyin.
+
+Site kendi alan adına taşınırsa girişte "Bu cihazda hatırla" kutusu çıkar. Ortak bilgisayarda onu işaretlemeyin.
 
 ## PDF'i hazırlamak
 
@@ -35,6 +37,8 @@ Dergiyi Canva, InDesign ya da başka bir programda bitirip PDF olarak indirin.
 Altta "Site yenileniyor" yazar. Bir iki dakika sonra bu yazı "Değişiklik yayında" olur, yeni sayı artık sitededir.
 
 **Hazır olmadan kaydetmek isterseniz** "Sitede yayımla" kutusunun işaretini kaldırın. Sayı taslak olarak saklanır, sitede görünmez. Hazır olunca kutuyu işaretleyip yeniden kaydedin.
+
+Taslak gizli değildir: sayfaları sitede görünmese de herkese açık GitHub deposunda durur ve arayan bulabilir. Yayımlanmadan görülmemesi gereken bir sayıyı erken yüklemeyin, hazır olunca yükleyin.
 
 ## Boş bir sayıyı doldurmak
 

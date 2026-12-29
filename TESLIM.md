@@ -4,7 +4,8 @@
 
 ## Kısaca
 
-- Site bilgisayarda çalışıyor, yayına alınmadı. Gerçek GitHub'da ve gerçek telefonda henüz denenmedi. Yayından sonra yapılacak ilk iş bu iki deneme.
+- Site 29 Aralık 2026'da yayına alındı: https://onurkilicce-ops.github.io/pharmaceus_acupsa/
+- Panelden gerçek bir anahtarla kayıt ve gerçek telefon henüz denenmedi. Yapılacak ilk iş bu iki deneme.
 - Giriş sayfası, okuma ekranı, yönetim paneli ve ekip kılavuzu hazır.
 - Üç örnek sayı var, sayfalarının hepsi boş. Kapaklarda yalnız derginin adı ve sayı numarası yazıyor.
 
@@ -81,7 +82,8 @@ Denemeler geçici bir kopyada, uydurma içerikli 32 sayfalık bir PDF ile yapıl
 | --- | --- |
 | Okuyucu davranışı: düğme, klavye, dokunma, sürükleme, savurma, çubuk, yakınlaştırma, hızlı çevirme, ekran döndürme, kopan bağlantı, ekran kartı desteği olmayan tarayıcı | Chrome 70, WebKit (Safari motoru) 70, Firefox 64 kontrol, kalan yok |
 | Panel: giriş, PDF, bölme, düzenleme, çakışma, süresi dolmuş anahtar, kesilen yanıt, taslak, silme | Belgelerdeki kurallara göre davranan taklit GitHub'da 35 kontrol, Chrome ve WebKit'te kalan yok |
-| Site üretimi ve kayıt mantığı (`node --test araclar/test.mjs`) | 23 test, kalan yok |
+| Site üretimi ve kayıt mantığı (`node --test araclar/test.mjs`) | 24 test, kalan yok |
+| Canlı site: gönderme, yayın akışı, bütün dosya türleri, 404 sayfası, telefon boyutunda çevirme, panelin giriş ekranı | GitHub Pages'te çalıştı |
 | Lighthouse, giriş ve okuma ekranı | Erişilebilirlik, en iyi uygulamalar ve SEO 100 |
 | Çalıştırma dosyası ve yerel panelin dışarıya kapalı olması | Windows'ta denendi |
 
@@ -100,7 +102,7 @@ Ayrıca dört bağımsız inceleyiciye (yapay zekâ aracıları) okuyucuyu, pane
 
 ## Neyi test edemedim
 
-- **Gerçek GitHub:** Panel yalnız taklit sunucuda denendi. Depoya gönderme, ilk yayın ve anahtarla gerçek kayıt denenmedi. Hesabınızda izinsiz depo açmak istemedim.
+- **Panelden gerçek kayıt:** Panelin GitHub'a yazması yalnız taklit sunucuda denendi. Gerçek bir anahtarla kayıt denenmedi, çünkü anahtarı hesap sahibi oluşturmalıdır.
 - **Gerçek telefon ve Instagram'ın içindeki tarayıcı:** Yalnız telefon boyutunda ve dokunma taklidiyle denendi. Parmak hissi, gerçek akıcılık ve iPhone'da sesin çalması denenmedi.
 - **Ses:** Dinleyemiyorum. Dosyaların yapısını ve tarayıcıda çaldığını doğruladım, kulağa inandırıcı gelip gelmediğine siz karar vermelisiniz. Beğenmezseniz `kaynak/varlik/ses/` içindeki üç dosyayı kendi kaydınızla değiştirmeniz yeter.
 - **Ekran okuyucu:** Etiketler ve odak sırası denetlendi, gerçek bir ekran okuyucuyla kullanılmadı.
@@ -116,7 +118,8 @@ Ayrıca dört bağımsız inceleyiciye (yapay zekâ aracıları) okuyucuyu, pane
 - 32 sayfalık deneme sayısı yaklaşık 27 MB tuttu. GitHub Pages sınırı 1 GB olduğundan bu boyda kabaca 35 sayı sığar.
 - Aynı sayıyı iki kişi düzenlerse panel uyarır ama değişiklikleri birleştirmez. Birinin hâli seçilir.
 - Panelin anahtarı ortaktır. Kimin ne değiştirdiği ayrı ayrı görünmez, kayıtlar anahtar sahibinin adıyla geçer.
-- "Bu cihazda hatırla" seçilirse anahtar tarayıcıda saklanır. Aynı GitHub hesabının diğer Pages siteleri de aynı adresi paylaştığı için dergiye ayrı bir hesap açılmasını öneririm.
+- Bir GitHub hesabının bütün Pages siteleri aynı tarayıcı deposunu paylaşır. Bu yüzden `github.io` adresinde anahtar cihazda saklanmaz ve "Bu cihazda hatırla" kutusu gösterilmez. Karşılığında ekip, sekmeyi her kapattığında anahtarı yeniden yapıştırır. Kutu yalnız kendi alan adında çıkar.
+- Depo herkese açık olduğu için taslak sayıların sayfaları sitede görünmese de GitHub'da görülebilir.
 - Yayında bir içerik yönetim sistemi kadar ayrıntılı yetki, yorum ya da istatistik yoktur. İstenmediği için eklenmedi.
 
 ## Varsayımlar
