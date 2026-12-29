@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://raw.githubusercontent.com; connect-src 'self' blob: data: https://api.github.com https://raw.githubusercontent.com; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>%DERGI% yönetim</title>
+<link rel="icon" href="../varlik/simge.svg" type="image/svg+xml">
+<style>%YAZITIPI%</style>
+<link rel="stylesheet" href="yonetim.css">
+</head>
+<body>
+<header class="ust">
+<a href="../" class="ad">%DERGI%</a>
+<span id="yer" class="yer"></span>
+<a href="kilavuz.html" target="_blank" class="yardim">Kılavuz</a>
+<button type="button" id="cikis" class="sade" hidden>Çıkış yap</button>
+</header>
+<main id="ekran" tabindex="-1"><p class="bekle">Yükleniyor…</p></main>
+<div id="bildirim" class="bildirim" role="status" aria-live="polite" hidden></div>
+<dialog id="soru" class="soru" aria-labelledby="soru-baslik"><h2 id="soru-baslik"></h2><p id="soru-metin"></p><div id="soru-dugmeler" class="dugmeler"></div></dialog>
+<dialog id="isler" closedby="none" class="soru" aria-labelledby="is-baslik"><h2 id="is-baslik"></h2><p id="is-metin"></p><progress id="is-ilerleme" max="1"></progress><div class="dugmeler"><button type="button" id="is-iptal" hidden>Durdur</button></div></dialog>
+<noscript><p class="bekle">Yönetim paneli için tarayıcınızda JavaScript açık olmalı.</p></noscript>
+<script type="module" src="yonetim.js"></script>
+</body>
+</html>

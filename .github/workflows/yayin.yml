@@ -1,0 +1,36 @@
+# main dalına yapılan her kayıtta siteyi oluşturur ve GitHub Pages'te yayımlar.
+name: Siteyi yayımla
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  yayimla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - id: sayfalar
+        uses: actions/configure-pages@v6
+      - name: Siteyi oluştur
+        run: node araclar/olustur.mjs
+        env:
+          SITE_ADRESI: ${{ steps.sayfalar.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: yayin
+        uses: actions/deploy-pages@v5

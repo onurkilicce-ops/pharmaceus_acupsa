@@ -1,0 +1,40 @@
+@font-face {
+  font-family: "Anek Latin";
+  src: url("%KOK%varlik/yazitipi/anek-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  font-display: swap;
+}
+/* Yazı tipi gelene dek satırlar kaymasın diye ölçüleri eşlenmiş yedek */
+@font-face {
+  font-family: "Anek yedek";
+  src: local("Arial"), local("Roboto"), local("Helvetica Neue");
+  size-adjust: 101%;
+  ascent-override: 89%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+:root {
+  --kagit: #eceef4;
+  --murekkep: #241653;
+  --soluk: #5a5278;
+  --kirik: #fdfdfe;
+  --rivanol: #f4c91b;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--kagit);
+  color: var(--murekkep);
+  font: 500 1.0625rem/1.45 "Anek Latin", "Anek yedek", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--murekkep); outline-offset: 3px; box-shadow: 0 0 0 3px var(--rivanol); }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+::view-transition-group(*) { animation-duration: .34s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
