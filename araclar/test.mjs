@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, cpSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { kimlikUret, sayfalariCoz, sayfaDosyalari, sirala, instagramCoz, siteAdresiCoz } from '../kaynak/ortak/veri.mjs';
+import { kimlikUret, sayfalariCoz, sayfaDosyalari, sirala, instagramCoz, siteAdresiCoz, ortakDepoluAdres } from '../kaynak/ortak/veri.mjs';
 import { kayitPlani, ayni } from '../kaynak/ortak/kayit.mjs';
 import { siteyiUret, KOK, IcerikHatasi } from './olustur.mjs';
 import { parcala, githubDepo } from '../kaynak/yonetim/depo.js';
@@ -158,6 +158,11 @@ test('Instagram ve site adresi yapıştırıldığı biçimden bağımsız çöz
   assert.equal(siteAdresiCoz('https://pharmaceus.org?x=1#y'), 'https://pharmaceus.org/');
   assert.equal(siteAdresiCoz('https://ornek.org/ecza-sayi/'), 'https://ornek.org/ecza-sayi/');
   for (const v of ['https://pharmaceus.org (yakında)', 'pharmaceus.org', 'javascript:alert(1)']) assert.equal(siteAdresiCoz(v), null, v);
+});
+
+test('anahtar github.io adresinde kalıcı saklanmaz, kendi alan adında saklanabilir', () => {
+  for (const s of ['onurkilicce-ops.github.io', 'ORNEK.GitHub.io', 'github.io']) assert.equal(ortakDepoluAdres(s), true, s);
+  for (const s of ['pharmaceus.org', 'github.io.ornek.com', 'sahtegithub.io', 'localhost']) assert.equal(ortakDepoluAdres(s), false, s);
 });
 
 test('bozuk site adresi yayını durdurmaz', () => deneme(({ kok, sayi, uret }) => {

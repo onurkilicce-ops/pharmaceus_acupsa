@@ -2,7 +2,7 @@ import { yerelDepo, githubDepo, DepoHatasi } from './depo.js';
 import { BilinenHata } from '../ortak/hata.mjs';
 import { kayitPlani, ayni } from '../ortak/kayit.mjs';
 import { isle, gorselAc, pdfAc, paylasimGorseli } from './gorsel.js';
-import { bilgiCoz, sirala, kimlikUret, sayfaDosyalari, instagramCoz, siteAdresiCoz, VARSAYILAN_ORAN } from '../ortak/veri.mjs';
+import { bilgiCoz, sirala, kimlikUret, sayfaDosyalari, instagramCoz, siteAdresiCoz, ortakDepoluAdres, VARSAYILAN_ORAN } from '../ortak/veri.mjs';
 import { RENKLER, VARSAYILAN_RENK, renkBul } from '../ortak/renkler.mjs';
 import { bosSayfa, kapakYerTutucu, svgAdresi } from '../ortak/yertutucu.mjs';
 
@@ -111,7 +111,20 @@ const DOSYA = { sayi: (k) => `icerik/sayilar/${k}/`, dergi: 'icerik/dergi.json' 
 
 /* ---------- Giriş */
 const ANAHTAR = 'pharmaceus-yonetim';
-const kasa = { oku() { try { return JSON.parse(sessionStorage.getItem(ANAHTAR) || localStorage.getItem(ANAHTAR)); } catch { return null; } }, yaz(v, kalici) { sessionStorage.setItem(ANAHTAR, JSON.stringify(v)); if (kalici) localStorage.setItem(ANAHTAR, JSON.stringify(v)); else localStorage.removeItem(ANAHTAR); }, sil() { sessionStorage.removeItem(ANAHTAR); localStorage.removeItem(ANAHTAR); } };
+const KALICI_OLMAZ = ortakDepoluAdres(location.hostname);
+// Anahtar her zaman yalnız bu sekmede tutulur. "Bu cihazda hatırla" denirse, adres başka sitelerle paylaşılmıyorsa cihazda da saklanır.
+const kasa = {
+  hatirliyor: () => !!localStorage.getItem(ANAHTAR),
+  oku() {
+    if (KALICI_OLMAZ) localStorage.removeItem(ANAHTAR); // önceki sürümde saklanmış olabilir
+    try { return JSON.parse(sessionStorage.getItem(ANAHTAR) || localStorage.getItem(ANAHTAR)); } catch { return null; }
+  },
+  yaz(v, kalici) {
+    sessionStorage.setItem(ANAHTAR, JSON.stringify(v));
+    if (kalici && !KALICI_OLMAZ) localStorage.setItem(ANAHTAR, JSON.stringify(v)); else localStorage.removeItem(ANAHTAR);
+  },
+  sil() { sessionStorage.removeItem(ANAHTAR); localStorage.removeItem(ANAHTAR); },
+};
 
 function girisEkrani(hata, onceki = {}) {
   $('cikis').hidden = true;
@@ -125,7 +138,7 @@ function girisEkrani(hata, onceki = {}) {
     hata && el('p', { sinif: 'hata', role: 'alert' }, hata),
     el('div', { sinif: 'alan' }, el('label', { htmlFor: 'g-anahtar' }, 'Dergi anahtarı'), anahtarAlani, el('small', {}, 'github_pat_ ile başlar. Sizde yoksa siteyi kuran kişiden isteyin.')),
     el('div', { sinif: 'alan' }, el('label', { htmlFor: 'g-depo' }, 'Depo adı'), depoAlani, el('small', {}, 'Çoğu zaman dolu gelir, değiştirmeniz gerekmez.')),
-    el('label', { sinif: 'secim' }, hatirla, 'Bu cihazda hatırla (ortak bilgisayarda işaretlemeyin)'),
+    KALICI_OLMAZ ? el('p', { sinif: 'aciklama' }, 'Güvenlik için anahtar bu cihazda saklanmaz. Sekmeyi kapatınca yeniden istenir.') : el('label', { sinif: 'secim' }, hatirla, 'Bu cihazda hatırla (ortak bilgisayarda işaretlemeyin)'),
     el('div', { sinif: 'dugmeler' }, el('button', { type: 'submit', sinif: 'asil' }, 'Giriş yap'))));
   (depoAlani.value ? anahtarAlani : depoAlani).focus();
 }
@@ -139,7 +152,7 @@ async function baglan(kimlik, kalici) {
     depo = githubDepo({ ...kimlik, dal: ayar.dal || 'main' });
     icerik = await depo.oku();
     oturum = kimlik;
-    kasa.yaz(kimlik, kalici ?? !!localStorage.getItem(ANAHTAR));
+    kasa.yaz(kimlik, kalici ?? kasa.hatirliyor());
     $('cikis').hidden = false;
     $('yer').textContent = 'Yönetim';
     listeEkrani();
@@ -158,7 +171,7 @@ async function anahtarYenile(neden) {
   if (!c || !/^[\x21-\x7e]+$/.test(anahtar)) return false;
   oturum = { ...oturum, anahtar };
   depo = githubDepo({ ...oturum, dal: ayar.dal || 'main' });
-  kasa.yaz(oturum, !!localStorage.getItem(ANAHTAR));
+  kasa.yaz(oturum, kasa.hatirliyor());
   return true;
 }
 $('cikis').addEventListener('click', async () => { if (await ayrilabilir()) { kasa.sil(); girisEkrani(); } });

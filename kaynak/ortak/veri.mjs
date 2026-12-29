@@ -17,6 +17,10 @@ export function kimlikUret(baslik, alinmis = []) {
   return aday;
 }
 
+// github.io altında bir hesabın bütün siteleri aynı tarayıcı deposunu paylaşır; oraya kalıcı yazılan anahtarı öbür siteler de okuyabilir.
+// Kendi alan adında böyle bir ortaklık yoktur.
+export const ortakDepoluAdres = (sunucu) => /(^|\.)github\.io$/i.test(sunucu);
+
 // Yapıştırılan Instagram adresinden ya da @ad biçiminden kullanıcı adını çıkarır; anlaşılmazsa null
 export function instagramCoz(v) {
   const ad = String(v ?? '').trim().replace(/^(https?:\/\/)?(www\.|m\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
